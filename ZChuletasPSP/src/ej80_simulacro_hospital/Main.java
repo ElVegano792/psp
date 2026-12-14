@@ -22,8 +22,10 @@ public class Main {
         Urgencias urgencias = new Urgencias(4);
         Medico m1 = new Medico(urgencias);
         Medico m2 = new Medico(urgencias);
+        Medico m3 = new Medico(urgencias);
         m1.start();
         m2.start();
+        m3.start();
         Reloj reloj = new Reloj(urgencias);
         reloj.setPriority(Thread.MAX_PRIORITY);
         reloj.start();
@@ -42,9 +44,10 @@ public class Main {
         reloj.interrupt();
         m1.join();
         m2.join();
+        m3.join();
         reloj.join();
         System.out.println("Llegados: " + llegados);
-        System.out.println("Médico 1: " + m1.getAtendidos() + ", médico 2: " + m2.getAtendidos());
+        System.out.println("Médico 1: " + m1.getAtendidos() + ", médico 2: " + m2.getAtendidos()+ ", médico 3: " + m3.getAtendidos());
         System.out.println("Cuadra: " + (llegados == m1.getAtendidos() + m2.getAtendidos()));
     }
 }
