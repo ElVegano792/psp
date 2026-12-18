@@ -12,7 +12,7 @@ public class TCPejemplo1Servidor {
 	Socket clienteConectado = null, clienteConectado2 = null;
 	System.out.println("Esperando al cliente.....");
 	clienteConectado = servidor.accept();
-	clienteConectado2 = servidor.accept();
+//	clienteConectado2 = servidor.accept();
 
 	// CREO FLUJO DE ENTRADA DEL CLIENTE
 	InputStream entrada = null;
@@ -26,23 +26,24 @@ public class TCPejemplo1Servidor {
 
 	
 	// CREO FLUJO DE ENTRADA DEL CLIENTE2
-	InputStream entrada2 = null;
-	entrada2 = clienteConectado2.getInputStream();
-	DataInputStream flujoEntrada2 = new DataInputStream(entrada2);
+//	InputStream entrada2 = null;
+//	entrada2 = clienteConectado2.getInputStream();
+//	DataInputStream flujoEntrada2 = new DataInputStream(entrada2);
 
 	// CREO FLUJO DE SALIDA AL CLIENTE2
-	OutputStream salida2 = null;
-	salida2 = clienteConectado2.getOutputStream();
-	DataOutputStream flujoSalida2 = new DataOutputStream(salida2);
+//	OutputStream salida2 = null;
+//	salida2 = clienteConectado2.getOutputStream();
+//	DataOutputStream flujoSalida2 = new DataOutputStream(salida2);
 
-	String nombre2 = flujoEntrada2.readUTF();
+//	String nombre2 = flujoEntrada2.readUTF();
 	
 	
 	String nombre = flujoEntrada.readUTF();
+	flujoSalida.writeUTF("HOLA " + nombre);
 	
 	// ENVIO UN SALUDO AL CLIENTE
-	flujoSalida.writeUTF("HOLA ademas de ti está copnectado: " + nombre2);
-	flujoSalida2.writeUTF("HOLA ademas de ti está copnectado: " + nombre);
+//	flujoSalida.writeUTF("HOLA ademas de ti está copnectado: " + nombre2);
+//	flujoSalida2.writeUTF("HOLA ademas de ti está copnectado: " + nombre);
 
 	int suma = 0;
 	int numero = 0;
@@ -53,7 +54,7 @@ public class TCPejemplo1Servidor {
 	
 		suma += numero;
 		// ENVIO UN SALUDO AL CLIENTE
-		flujoSalida.writeUTF("Estamos en la vuelta: "+i);
+		flujoSalida.writeUTF("Estamos en la vuelta "+i);
 	}
 	
 	// Envíamos la suma

@@ -21,7 +21,7 @@ public class TCPejemplo1Cliente  {
 	DataInputStream flujoEntrada = new 
             DataInputStream(Cliente.getInputStream());
 	
-	System.out.println("Dime tu nombre: ");
+	System.out.print("Dime tu nombre: ");
 	String nombre = sc.nextLine();
 	
 	flujoSalida.writeUTF(nombre);
@@ -34,7 +34,7 @@ public class TCPejemplo1Cliente  {
 	int numero;
 	for (int i=1; i<6; i++) {
 		// ENVIO UN SALUDO AL SERVIDOR
-		System.out.println("Dame el número : "+i);
+		System.out.print("Dame el número "+ i + ": ");
 		numero = sc.nextInt();
 		flujoSalida.writeInt(numero);
 	
