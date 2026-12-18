@@ -30,6 +30,12 @@ public class UDPservidor {
                                  recibo.getAddress());   
     System.out.println("Puerto destino del mensaje:" + 
                                  socket.getLocalPort());	
+    
+    String mensajeEnviar = "Recibido, gracias.";
+    
+    DatagramPacket enviar = new DatagramPacket(mensajeEnviar.getBytes(),mensajeEnviar.length(),
+    		recibo.getAddress(),recibo.getPort());
+    
     socket.close(); //cierro el socket
   }
 }

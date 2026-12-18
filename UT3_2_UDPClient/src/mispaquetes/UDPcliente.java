@@ -6,6 +6,7 @@ import java.net.InetAddress;
 
 public class UDPcliente {
   public static void main(String[] argv) throws Exception {
+	  byte[] bufer = new byte[1024];
     InetAddress destino = InetAddress.getLocalHost();
     int port = 12345; //puerto al que envio el datagrama
   //  byte[] mensaje = new byte[1024];   
@@ -28,6 +29,13 @@ public class UDPcliente {
 
     //ENVIO DATAGRAMA	
     socket.send(envio);
+    
+    DatagramPacket respuestaRecibida = new DatagramPacket(bufer,bufer.length);
+    socket.receive(respuestaRecibida);
+    int bytesRec = respuestaRecibida.getLength();
+    String respuesta = new String(respuestaRecibida.getData());
+    System.out.println("Contenido del paquete recibido: " + respuesta.trim());
+    
     socket.close(); //cierro el socket
   }
 }
